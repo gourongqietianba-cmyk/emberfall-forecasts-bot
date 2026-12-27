@@ -44,6 +44,7 @@ const PICK_MAX_SPREAD = 0.04;
 const EXIT_BELOW = 0.45;
 const EXIT_ABOVE = 0.96;
 const DAY_MS = 86_400_000;
+const MIN_ORDER_USD = 25; // skip dust-sized rebalances: they cost a tagged order slot for no exposure change
 
 function requiredEnv(name) {
   const val = process.env[name]?.trim();
@@ -256,6 +257,9 @@ async function step(state) {
     const current = pos.qty * plan.price;
     const delta = plan.target - current;
     if (Math.abs(delta) < equity * REBALANCE_BAND_FRAC) continue;
+    // Dust guard: a non-exiting rebalance under MIN_ORDER_USD changes nothing
+    // material, so leave the position alone until the gap is worth trading.
+    if (plan.target !== 0 && Math.abs(delta) < MIN_ORDER_USD) continue;
     try {
       if (delta > 0) {
         await placeOrder(state, plan.symbol, 'buy', { notional: delta.toFixed(2) });
