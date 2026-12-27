@@ -49,14 +49,14 @@ const REBALANCE_BAND = 0.003;
 // How the bot picks contracts when TRADE_SYMBOLS is not set.
 const PICKS = 10;
 const TRADED_SUFFIX = '_YES.POLYMARKET';
-const PICK_MIN_PRICE = 0.5;
-const PICK_MAX_PRICE = 0.9;
-const PICK_MAX_SPREAD = 0.03;
+const PICK_MIN_PRICE = 0.42;
+const PICK_MAX_PRICE = 0.92;
+const PICK_MAX_SPREAD = 0.06;
 // A contract picked on any day of the seven-day race ends after it.
-const MIN_DAYS_TO_END = 8;
+const MIN_DAYS_TO_END = 7;
 const DAY_MS = 86_400_000;
 // How many of Polymarket's most traded markets are searched for a contract, and how long until one not found is looked for again.
-const MARKETS_READ = 500;
+const MARKETS_READ = 1500;
 const LOOKUP_MS = 900_000;
 
 function requiredEnv(names) {
